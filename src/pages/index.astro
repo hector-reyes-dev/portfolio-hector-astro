@@ -1,11 +1,16 @@
 ---
 import Layout from "@layouts/MainLayout.astro";
-import Phrase from "@organisms/Phrase.astro";
 
 import Hero from "@features/hero/Hero.astro";
+import TrustSignals from "@organisms/TrustSignals.astro";
+import ProblemStatement from "@organisms/ProblemStatement.astro";
+import WhyWorkWithMe from "@organisms/WhyWorkWithMe.astro";
 import ProjectGrid from "@organisms/ProjectGrid.astro";
+import ProjectTrack from "@organisms/ProjectTrack.astro";
+import ProjectImageTrack from "@organisms/ProjectImageTrack.astro";
 import Services from "@organisms/Services.astro";
 import Resources from "@organisms/Resources.astro";
+import FAQs from "@organisms/FAQs.astro";
 import Contact from "@organisms/Contact.astro";
 import SectionTitle from "@atoms/SectionTitle.astro";
 
@@ -20,36 +25,64 @@ const { title, description } = SEO_MAIN;
   headerTitle="Creemos algo juntos"
 >
   <main class="w-full m-auto px-2 xl:w-[1024px]">
-    <Hero>
+    <Hero buttonLabel="Cuéntame tu proyecto" buttonName="Cuéntame tu proyecto">
       <h1
         slot="main-title"
         class="text-red-light text-2xl text-center md:text-4xl md:text-left"
       >
-        ¡Hola! Soy <strong>Héctor Reyes</strong>.
+        Diseño y desarrollo <strong>sitios y productos web</strong> que se
+        sienten premium, cargan rápido y ayudan a convertir mejor.
         <span class="block mt-2 text-base text-balance md:text-xl">
-          Trabajo como
-          <strong>Desarrollador Web Full-Stack</strong> con una extensa trayectoria
-          en el diseño de interfaces (UI) y <strong
-            >desarrollo de productos web.</strong
-          ></span
+          Trabajo con <strong>startups y marcas</strong> que necesitan lanzar o
+          mejorar su presencia digital con una mezcla de estrategia, UI y
+          desarrollo frontend cuidado.</span
         >
       </h1>
       <p slot="intro" class="mt-4 text-base text-balance">
-        Estoy enfocado en la creación de proyectos que destaquen por su
-        funcionalidad, identidad, creatividad, calidad y factor sorpresa. Me
-        apasiona la optimización del rendimiento web y estoy comprometido con el
-        flujo completo de desarrollo. <strong
-          >¡Hagámos tu proyecto realidad juntos!</strong
-        >
+        Si tu sitio necesita comunicar mejor, verse más sólido o mejorar su
+        rendimiento, te ayudo a aterrizar una experiencia clara, veloz y lista
+        para generar más confianza desde la primera visita.
+      </p>
+      <p slot="cta-note" class="mt-3 max-w-md text-pretty text-sm leading-6 text-dark-gray">
+        Te respondo por WhatsApp para entender alcance, tiempos y el siguiente
+        paso sin vueltas innecesarias.
       </p>
     </Hero>
+    <TrustSignals />
+    <ProblemStatement />
+    <Services />
+    <WhyWorkWithMe />
+    <section class="w-full my-20">
+      <SectionTitle
+        subtitle="Explora"
+        headline="Showcase Interactivo"
+      />
+      <ProjectTrack />
+    </section>
     <section id="proyectos" class="w-full my-20">
-      <SectionTitle subtitle="Proyectos" headline="Lo mejor de mi trabajo" />
+      <SectionTitle
+        subtitle="Proyectos"
+        headline="Trabajo real para respaldar la oferta"
+      />
+      <p class="mx-auto mb-6 max-w-2xl text-pretty text-base text-center leading-7 text-dark-gray">
+        Una muestra de proyectos donde combiné diseño, frontend y criterio de
+        producto para construir experiencias más claras, útiles y memorables.
+      </p>
       <ProjectGrid />
     </section>
-    <Services />
-    <Phrase />
+    <section class="w-full my-20">
+      <SectionTitle
+        subtitle="Exploración Visual"
+        headline="Recorre los proyectos deslizando"
+      />
+      <p class="mx-auto mb-6 max-w-2xl text-pretty text-base text-center leading-7 text-dark-gray">
+        Un vistazo más inmersivo a mis proyectos para que explores el trabajo,
+        detectes el estilo visual de cada caso y abras el que más te interese.
+      </p>
+      <ProjectImageTrack />
+    </section>
     <Resources />
+    <FAQs />
     <Contact />
   </main>
 </Layout>

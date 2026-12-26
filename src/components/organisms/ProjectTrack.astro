@@ -1,0 +1,138 @@
+---
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+const projectImages = projects.map(project => ({
+  src: project.data.images[0],
+  title: project.data.title,
+  slug: project.slug
+}));
+---
+
+<div id="project-track-container" class="w-full overflow-hidden py-20 cursor-grab active:cursor-grabbing select-none">
+  <div 
+    id="image-track" 
+    data-mouse-down-at="0" 
+    data-prev-percentage="0" 
+    data-percentage="0"
+  >
+    {projectImages.map((project, index) => (
+      <div class="track-item relative group">
+        <a href={`/projects/${project.slug}`} class="block" draggable="false">
+          <img 
+            class="image" 
+            src={project.src} 
+            alt={project.title} 
+            draggable="false" 
+            loading={index < 3 ? "eager" : "lazy"}
+          />
+          <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+            <span class="text-white font-bold text-lg px-4 text-center">{project.title}</span>
+          </div>
+        </a>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const track = document.getElementById("image-track");
+  const container = document.getElementById("project-track-container");
+
+  if (track && container) {
+    const handleOnDown = (e: MouseEvent | TouchEvent) => {
+      const clientX = e instanceof MouseEvent ? e.clientX : e.touches[0].clientX;
+      track.dataset.mouseDownAt = clientX.toString();
+    };
+
+    const handleOnUp = () => {
+      track.dataset.mouseDownAt = "0";
+      track.dataset.prevPercentage = track.dataset.percentage;
+    };
+
+    const handleOnMove = (e: MouseEvent | TouchEvent) => {
+      if (track.dataset.mouseDownAt === "0") return;
+
+      const clientX = e instanceof MouseEvent ? e.clientX : e.touches[0].clientX;
+      const mouseDelta = parseFloat(track.dataset.mouseDownAt!) - clientX;
+      const maxDelta = window.innerWidth / 2;
+
+      const percentage = (mouseDelta / maxDelta) * -100;
+      const nextPercentageUnconstrained = parseFloat(track.dataset.prevPercentage!) + percentage;
+      const nextPercentage = Math.max(Math.min(nextPercentageUnconstrained, 0), -100);
+
+      track.dataset.percentage = nextPercentage.toString();
+
+      track.animate({
+        transform: `translate(${nextPercentage}%, -50%)`
+      }, { duration: 1200, fill: "forwards" });
+
+      const images = track.getElementsByClassName("image");
+      for (const image of images) {
+        (image as HTMLElement).animate({
+          objectPosition: `${100 + nextPercentage}% center`
+        }, { duration: 1200, fill: "forwards" });
+      }
+    };
+
+    // Usamos mousedown en el contenedor para empezar
+    container.addEventListener("mousedown", handleOnDown);
+    container.addEventListener("touchstart", handleOnDown, { passive: true });
+
+    // Pero mousemove y mouseup en window para no perder el rastro si el mouse sale del track
+    window.addEventListener("mouseup", handleOnUp);
+    window.addEventListener("touchend", handleOnUp);
+    
+    window.addEventListener("mousemove", handleOnMove);
+    window.addEventListener("touchmove", handleOnMove, { passive: true });
+  }
+</script>
+
+<style>
+  #project-track-container {
+    height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+  }
+
+  #image-track {
+    display: flex;
+    gap: 4vmin;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(0%, -50%);
+    will-change: transform;
+  }
+
+  .track-item {
+    flex-shrink: 0;
+  }
+
+  .image {
+    width: 40vmin;
+    height: 56vmin;
+    object-fit: cover;
+    object-position: 100% center;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    pointer-events: none; /* Esto permite que el mousedown llegue al contenedor/links correctamente */
+  }
+
+  /* Reactivamos eventos para el link pero no para la imagen */
+  .track-item a {
+    pointer-events: auto;
+  }
+
+  @media (max-width: 768px) {
+    #project-track-container {
+      height: 50vh;
+    }
+    .image {
+      width: 60vmin;
+      height: 70vmin;
+    }
+  }
+</style>

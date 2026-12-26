@@ -28,14 +28,40 @@ const socialMedia = [
 ---
 
 <section id="contacto" class="w-full p-4 mb-20">
-  <SectionTitle headline="Encuentrame aquí" subtitle="contacto" />
-  <div class="w-full flex flex-wrap gap-8 items-center justify-center md:flex">
-    {
-      socialMedia.map(({ icon, href, name }) => (
-        <Button type="icon" name={name} href={href} target="_blank">
-          <Icon name={icon} class="text-white text-3xl" />
+  <div class="rounded-[32px] border border-light-gray/70 bg-light px-6 py-8 md:px-8 md:py-10">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end">
+      <div>
+        <SectionTitle headline="Cuéntame tu proyecto" subtitle="contacto" />
+        <p class="max-w-2xl text-pretty text-base leading-7 text-dark-gray">
+          Si ya tienes una idea, una landing que no convierte o un producto que
+          necesita verse y sentirse mejor, escríbeme por WhatsApp y te ayudo a
+          aterrizar alcance, tiempos y siguiente paso.
+        </p>
+      </div>
+      <div class="flex flex-col items-start gap-4 rounded-[24px] bg-white p-5">
+        <Button
+          type="text"
+          name="Cuéntame tu proyecto"
+          href="https://wa.me/525575232654?text=Hola.%20Quiero%20platicarte%20sobre%20mi%20proyecto%20y%20ver%20si%20podemos%20trabajar%20juntos."
+          target="_blank"
+        >
+          <Icon name="simple-icons:whatsapp" class="text-white min-w-6" />
+          <span class="btn-label">Cuéntame tu proyecto</span>
         </Button>
-      ))
-    }
+        <p class="text-pretty text-sm leading-6 text-dark-gray">
+          Respondo por WhatsApp para entender contexto, objetivo y el mejor
+          siguiente paso.
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {
+        socialMedia.map(({ icon, href, name }) => (
+          <Button type="icon" name={name} href={href} target="_blank">
+            <Icon name={icon} class="text-white text-3xl" />
+          </Button>
+        ))
+      }
+    </div>
   </div>
 </section>

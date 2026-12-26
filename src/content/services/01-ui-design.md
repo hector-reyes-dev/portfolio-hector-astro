@@ -1,6 +1,6 @@
 ---
 icon: "../../assets/services/icon-design.svg"
-title: "Diseño de Interfaz Web, UI Kits y Sistemas de Diseño"
-description: "Desde la creación de componentes atómicos hasta la implementación final. Creación de UI Kits y Sistemas de Diseño que mantienen la coherencia visual en tus productos digitales."
+title: "Interfaces claras que elevan percepción de valor"
+description: "Diseño pantallas, flujos y sistemas visuales para que tu producto se entienda rápido, se vea consistente y se sienta más sólido frente a clientes e inversionistas."
 subServices: ["Diseño UI para e-commerce", "Prototipos con Figma"]
 ---

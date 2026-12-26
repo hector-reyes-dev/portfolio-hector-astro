@@ -1,0 +1,48 @@
+---
+const signals = [
+  {
+    value: "+5 años",
+    label: "diseñando y construyendo productos digitales",
+  },
+  {
+    value: "7 proyectos",
+    label: "publicados en el portafolio como muestra de trabajo real",
+  },
+  {
+    value: "Diseño + código",
+    label: "para resolver desde UX, interfaz y desarrollo frontend",
+  },
+  {
+    value: "Astro, React y TS",
+    label: "como stack frecuente para sitios rápidos y mantenibles",
+  },
+];
+---
+
+<section class="w-full px-4 mb-16" aria-label="Señales de confianza">
+  <div class="rounded-[32px] border border-light-gray/70 bg-light p-6 md:p-8">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)] lg:items-start">
+      <div class="flex flex-col gap-4 lg:max-w-sm">
+        <span class="text-sm font-semibold uppercase text-red">confianza</span>
+        <h2 class="text-balance text-3xl font-bold text-black md:text-4xl">
+          Señales rápidas para saber si hacemos buen fit.
+        </h2>
+        <p class="text-pretty text-base leading-7 text-dark-gray">
+          Trabajo desde diseño y frontend con foco en claridad, percepción de
+          valor y performance. Estas señales ayudan a entender rápido el tipo de
+          proyectos donde puedo aportar más.
+        </p>
+      </div>
+      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {
+          signals.map(({ value, label }) => (
+            <article class="flex flex-col gap-2 border-t border-light-gray/70 pt-4">
+              <span class="text-2xl font-bold text-red tabular-nums">{value}</span>
+              <p class="text-pretty text-sm leading-6 text-dark-gray">{label}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

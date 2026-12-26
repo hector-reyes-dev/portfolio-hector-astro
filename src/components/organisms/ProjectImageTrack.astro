@@ -1,0 +1,224 @@
+---
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+
+const projectImages = projects
+  .filter((project) => project.data.images.length > 0)
+  .map((project) => ({
+    src: project.data.images[0],
+    title: project.data.title,
+    slug: project.slug,
+  }));
+---
+
+<div
+  data-project-image-track
+  class="project-image-track-container relative w-full select-none"
+>
+  <div
+    data-track-viewport
+    class="relative h-[22rem] overflow-hidden md:h-[30rem]"
+  >
+    <div
+      data-image-track
+      data-total-items={projectImages.length}
+      data-mouse-down-at="0"
+      data-prev-translate="0"
+      data-translate="0"
+      class="absolute left-0 top-1/2 flex -translate-y-1/2 gap-4 will-change-transform md:gap-6"
+    >
+      {
+        projectImages.map((project, index) => (
+          <article class="track-item group relative shrink-0" data-track-item>
+            <a
+              href={`/projects/${project.slug}`}
+              class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-4 focus-visible:ring-offset-white"
+              aria-label={`Ver proyecto ${project.title}`}
+              draggable="false"
+            >
+              <img
+                class="track-image h-[20rem] w-[14rem] rounded-[1.75rem] object-cover object-center shadow-[0_18px_40px_rgba(15,23,42,0.18)] transition-transform duration-300 group-hover:scale-[1.02] md:h-[28rem] md:w-[20rem]"
+                src={project.src}
+                alt={project.title}
+                draggable="false"
+                loading={index < 2 ? "eager" : "lazy"}
+              />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div
+    class="mt-6 flex items-center justify-center gap-2 md:mt-8"
+    aria-label="Navegación de proyectos"
+  >
+    {
+      projectImages.map((project, index) => (
+        <button
+          type="button"
+          class={`track-dot h-2.5 rounded-full bg-black/15 transition-all duration-300 hover:bg-black/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+            index === 0 ? "w-8 bg-red/80" : "w-2.5"
+          }`}
+          data-track-dot
+          data-index={index}
+          aria-label={`Ir a ${project.title}`}
+          aria-pressed={index === 0 ? "true" : "false"}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const tracks = document.querySelectorAll("[data-project-image-track]");
+
+  const clamp = (value, min, max) => Math.max(Math.min(value, max), min);
+  const TRACK_TRANSITION = "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)";
+  const IMAGE_TRANSITION = "object-position 700ms cubic-bezier(0.22, 1, 0.36, 1)";
+
+  for (const root of tracks) {
+    if (root.dataset.enhanced === "true") continue;
+
+    root.dataset.enhanced = "true";
+
+    const track = root.querySelector("[data-image-track]");
+    const viewport = root.querySelector("[data-track-viewport]");
+    const items = Array.from(root.querySelectorAll("[data-track-item]"));
+    const dots = Array.from(root.querySelectorAll("[data-track-dot]"));
+    if (!track || !viewport || items.length === 0) continue;
+    const images = Array.from(track.getElementsByClassName("track-image"));
+
+    const syncTrackPadding = () => {
+      const itemWidth = items[0]?.offsetWidth || 0;
+      const trailingSpace = Math.max(root.clientWidth - itemWidth, 0);
+      track.style.paddingRight = `${trailingSpace}px`;
+    };
+
+    const getLimits = () => {
+      const rootWidth = root.clientWidth;
+      const trackWidth = track.scrollWidth;
+
+      return {
+        minTranslate: Math.min(rootWidth - trackWidth, 0),
+        maxTranslate: 0,
+      };
+    };
+
+    const getSnapPoints = () => {
+      return items.map((item) => -item.offsetLeft);
+    };
+
+    const updateDots = (translate) => {
+      if (dots.length === 0) return;
+
+      const snapPoints = getSnapPoints();
+      let activeIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      snapPoints.forEach((point, index) => {
+        const distance = Math.abs(point - translate);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          activeIndex = index;
+        }
+      });
+
+      dots.forEach((dot, index) => {
+        const isActive = index === activeIndex;
+        dot.classList.toggle("w-8", isActive);
+        dot.classList.toggle("bg-red/80", isActive);
+        dot.classList.toggle("w-2.5", !isActive);
+        dot.classList.toggle("bg-black/15", !isActive);
+        dot.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    };
+
+    const setTrackPosition = (nextTranslate, { animate = false } = {}) => {
+      track.dataset.translate = nextTranslate.toString();
+      track.style.transition = animate ? TRACK_TRANSITION : "none";
+      track.style.transform = `translate(${nextTranslate}px, -50%)`;
+
+      const travelRange = Math.max(track.scrollWidth - root.clientWidth, 1);
+      const progress = Math.abs(nextTranslate) / travelRange;
+      const imageOffset = 50 + (progress - 0.5) * 18;
+
+      for (const image of images) {
+        image.style.transition = animate ? IMAGE_TRANSITION : "none";
+        image.style.objectPosition = `${imageOffset}% center`;
+      }
+
+      updateDots(nextTranslate);
+    };
+
+    const handleOnDown = (clientX) => {
+      track.dataset.mouseDownAt = clientX.toString();
+    };
+
+    const handleOnUp = () => {
+      track.dataset.mouseDownAt = "0";
+      track.dataset.prevTranslate = track.dataset.translate || "0";
+    };
+
+    const handleOnMove = (clientX) => {
+      if (track.dataset.mouseDownAt === "0") return;
+
+      const mouseDownAt = Number(track.dataset.mouseDownAt || 0);
+      const prevTranslate = Number(track.dataset.prevTranslate || 0);
+      const mouseDelta = mouseDownAt - clientX;
+      const { minTranslate, maxTranslate } = getLimits();
+
+      const nextTranslate = clamp(prevTranslate - mouseDelta, minTranslate, maxTranslate);
+
+      setTrackPosition(nextTranslate);
+    };
+
+    viewport.addEventListener("mousedown", (event) => handleOnDown(event.clientX));
+    viewport.addEventListener("touchstart", (event) => {
+      handleOnDown(event.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener("mouseup", handleOnUp);
+    window.addEventListener("touchend", handleOnUp);
+
+    window.addEventListener("mousemove", (event) => handleOnMove(event.clientX));
+    window.addEventListener("touchmove", (event) => {
+      handleOnMove(event.touches[0].clientX);
+    }, { passive: true });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("mousedown", (event) => event.stopPropagation());
+      dot.addEventListener("touchstart", (event) => event.stopPropagation(), {
+        passive: true,
+      });
+      dot.addEventListener("click", () => {
+        const index = Number(dot.dataset.index || 0);
+        const snapPoints = getSnapPoints();
+        const { minTranslate, maxTranslate } = getLimits();
+        const nextTranslate = clamp(snapPoints[index] || 0, minTranslate, maxTranslate);
+
+        track.dataset.prevTranslate = nextTranslate.toString();
+        setTrackPosition(nextTranslate, { animate: true });
+      });
+    });
+
+    syncTrackPadding();
+    track.dataset.prevTranslate = "0";
+    setTrackPosition(0);
+
+    window.addEventListener("resize", () => {
+      syncTrackPadding();
+      const { minTranslate, maxTranslate } = getLimits();
+      const currentTranslate = clamp(
+        Number(track.dataset.translate || 0),
+        minTranslate,
+        maxTranslate,
+      );
+
+      track.dataset.prevTranslate = currentTranslate.toString();
+      setTrackPosition(currentTranslate);
+    });
+  }
+</script>

@@ -1,39 +1,53 @@
 ---
-const { title, color = "purple" } = Astro.props;
+import SectionTitle from "@atoms/SectionTitle.astro";
 
 const faqs = [
   {
-    question: "¿Cuánto tiempo lleva crear un sitio web de alto rendimiento?",
+    question: "¿En qué tipo de proyectos puedo ayudarte mejor?",
     response:
-      "Nuestro tiempo de entrega varía según la complejidad del proyecto, pero trabajamos diligentemente para entregar resultados en el menor tiempo posible sin comprometer la calidad.",
+      "En landings, sitios de marketing, rediseños y productos web que necesitan comunicar mejor, cargar rápido y verse más sólidos para vender o lanzar con confianza.",
   },
   {
     question:
-      "¿Qué sucede si el sitio web no alcanza el 90% de score de performance en Google Lighthouse?",
+      "¿Cuánto tiempo toma arrancar un proyecto conmigo?",
     response:
-      "Si no alcanzamos la meta del 90%, te ofrecemos una garantía de devolución de dinero o trabajamos en mejoras adicionales hasta alcanzar el rendimiento deseado.",
+      "Depende del alcance, pero normalmente podemos aterrizar un primer diagnóstico y siguiente paso desde la primera conversación por WhatsApp.",
   },
   {
     question:
-      "¿Ofrecen servicios de mantenimiento después de la creación del sitio web?",
+      "¿Sólo haces diseño o también desarrollo?",
     response:
-      "Sí, ofrecemos servicios de mantenimiento y soporte continuo para asegurarnos de que tu sitio web se mantenga actualizado y siga ofreciendo un alto rendimiento.",
+      "Ambos. Puedo participar desde la parte de UX e interfaz hasta la implementación frontend, cuidando claridad visual, performance y mantenibilidad.",
+  },
+  {
+    question: "¿También puedes mejorar algo que ya existe?",
+    response:
+      "Sí. Si ya tienes una landing o producto en marcha, puedo ayudarte a detectar fricción, mejorar percepción de valor y subir la calidad de la experiencia sin rehacer todo desde cero.",
   },
 ];
 ---
 
-<section class="w-full md:w-2/3 px-4 py-8 m-auto">
-  <h2 class="mb-6 text-3xl md:text-4xl font-bold text-left sm:text-center">
-    {title}
-  </h2>
-  <ul>
-    {
-      faqs.map(({ question, response }) => (
-        <li class="list-none mb-6">
-          <span class={`text-${color} block mb-1`}>{question}</span>
-          <span class="text-black text-sm">{response}</span>
-        </li>
-      ))
-    }
-  </ul>
+<section class="w-full px-4 py-8 mb-20">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+    <div class="lg:sticky lg:top-24">
+      <SectionTitle
+        headline="Resolvamos las dudas más comunes"
+        subtitle="faq"
+      />
+      <p class="max-w-sm text-pretty text-base leading-7 text-dark-gray">
+        Antes de escribir, estas respuestas te ayudan a entender rápido en qué
+        tipo de proyectos encajo mejor y cómo suelo arrancar una colaboración.
+      </p>
+    </div>
+    <ul class="divide-y divide-light-gray/70 rounded-[28px] border border-light-gray/70 bg-light px-5">
+      {
+        faqs.map(({ question, response }) => (
+          <li class="list-none py-5">
+            <h3 class="mb-2 max-w-2xl text-balance text-lg font-semibold text-black">{question}</h3>
+            <p class="max-w-2xl text-pretty text-sm leading-7 text-dark-gray">{response}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>

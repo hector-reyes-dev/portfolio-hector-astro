@@ -18,16 +18,14 @@ const { type, href, name, target = "_self", style = "main" } = Astro.props;
 
 <style>
   .btn {
-    @apply flex items-center gap-2 whitespace-pre p-3 rounded-[24px] text-xl font-semibold transition-all duration-200;
+    @apply flex items-center gap-2 whitespace-pre rounded-[24px] px-6 py-3 text-xl font-semibold shadow-sm transition-colors duration-200;
   }
 
   .main {
     color: theme("colors.white");
-    background: var(--main-gradient);
-    box-shadow: 0px 4px 20px rgba(255, 8, 68, 0.5);
+    background: theme("colors.red");
   }
 
-  ,
   .btn-label {
     width: 100%;
     color: theme("colors.white");
@@ -37,33 +35,34 @@ const { type, href, name, target = "_self", style = "main" } = Astro.props;
     color: theme("colors.black");
     background: theme("colors.white");
     border: 1px solid theme("colors.red");
-    box-shadow: 0px 4px 20px rgba(255, 8, 68, 0.5);
   }
 
   .main:hover,
   .main-border:hover {
-    box-shadow: 0px 2px 5px rgba(255, 8, 68, 0.5);
+    background: theme("colors.red-light");
   }
 
   .purple {
     color: theme("colors.white");
-    background: var(--purple-gradient);
-    box-shadow: 0px 4px 20px rgba(107, 66, 223, 0.5);
+    background: theme("colors.black");
   }
 
   .purple-border {
     color: theme("colors.black");
     background: theme("colors.white");
-    border: 1px solid theme("colors.purple");
-    box-shadow: 0px 4px 20px rgba(107, 66, 223, 0.5);
+    border: 1px solid theme("colors.black");
   }
 
   .purple:hover,
   .purple-border:hover {
-    box-shadow: 0px 2px 5px rgba(107, 66, 223, 0.5);
+    background: theme("colors.dark-gray");
   }
 
   .text {
     padding-inline: 2.5rem;
+  }
+
+  .icon {
+    @apply justify-center px-3;
   }
 </style>

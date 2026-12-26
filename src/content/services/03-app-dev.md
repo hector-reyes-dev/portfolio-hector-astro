@@ -1,6 +1,6 @@
 ---
 icon: "../../assets/services/icon-app.svg"
-title: "Desarrollo de Aplicaciones Web con React y Angular"
-description: "Desarrollo de aplicaciones web que se adaptan a las necesidades de tus usuarios. Construidas con las últimas tecnologías, diseño atractivo, optimizadas y fáciles de usar."
+title: "Productos web usables, escalables y listos para crecer"
+description: "Desarrollo aplicaciones web con foco en experiencia, mantenibilidad y performance para que tu producto no sólo funcione, sino que acompañe mejor el crecimiento del negocio."
 subServices: ["Auditoría de Performance Web", "Instrumentación de Métricas"]
 ---
